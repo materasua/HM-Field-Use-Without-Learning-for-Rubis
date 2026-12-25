@@ -1,0 +1,17 @@
+return {
+  summary = "Use Ruby's field HMs without teaching them to a party Pokémon; badges remain required.",
+  author = "Community mod",
+  tags = { "quality-of-life", "gameplay", "ruby", "field-moves" },
+  differences = {
+    changed = {
+      "Ruby field HM eligibility no longer requires a party member to know the HM",
+    },
+    added = {},
+    known = {
+      "The first non-egg party member represents the HM user when nobody knows the move",
+      "In-game validation is pending",
+    },
+  },
+  credits = {},
+  compat = { engine = ">=1.0.0 <2.0.0", modApi = 2 },
+}
