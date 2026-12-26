@@ -1,7 +1,7 @@
 {
   "id": "hm_field_use_ruby",
   "name": "HM Field Use Without Learning",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "api": 2,
   "entry": "main.lua",
   "profile": "content",
