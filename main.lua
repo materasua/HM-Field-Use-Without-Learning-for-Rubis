@@ -16,7 +16,8 @@ local function firstUsablePartyMon(party)
   if type(party) ~= "table" then return nil end
   for index = 1, #party do
     local mon = party[index]
-    if type(mon) == "table" and not mon.isEgg and not mon.egg then
+    -- Pokémon entries may be engine-backed objects, not plain Lua tables.
+    if mon ~= nil and not mon.isEgg and not mon.egg then
       return mon
     end
   end
@@ -35,13 +36,21 @@ local function handleRubyFieldObject(next, game, target)
   local profile = Profile.forSession(session)
 
   -- Ruby's native field-move scripts otherwise bypass Field.interact's
-  -- graphics-based Cut / Rock Smash / Strength handling.
+  -- graphics-based Cut / Rock Smash handling.
   if not profile or profile.id ~= "ruby"
       or not (profile.field and profile.field.fieldMoveScripts) then
     return next()
   end
 
   local gfx = target.def.graphicsId or target.def.gfx
+
+  -- Strength's native event script must remain in control after activation:
+  -- it owns the boulder-pushing behavior. Intercepting it here would consume
+  -- the interaction before the engine can move the boulder.
+  if gfx == FieldMoves.GFX_IDS.PUSHABLE_BOULDER then
+    return next()
+  end
+
   local moveContext = {
     party = session and session.party,
     store = require("src.core.game3.scripting.space").store,
@@ -54,8 +63,6 @@ local function handleRubyFieldObject(next, game, target)
     result = FieldMoves.tryCutOW(moveContext)
   elseif gfx == FieldMoves.GFX_IDS.ROCK_SMASH_ROCK then
     result = FieldMoves.tryRockSmashOW(moveContext)
-  elseif gfx == FieldMoves.GFX_IDS.PUSHABLE_BOULDER then
-    result = FieldMoves.tryStrengthOW(moveContext)
   else
     return next()
   end
@@ -111,7 +118,7 @@ return function(mod)
   end)
 
   -- Ruby event objects with native field-move scripts bypass the normal
-  -- object-GFX branch. Reuse the engine's own field-move handlers here.
+  -- object-GFX branch for Cut and Rock Smash. Strength remains native.
   mod.hooks:wrap("world.talk", function(next, game, target)
     return handleRubyFieldObject(next, game, target)
   end)
