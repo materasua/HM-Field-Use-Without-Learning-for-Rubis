@@ -1,17 +1,15 @@
 return {
-  summary = "Use Ruby's field HMs without teaching them to a party Pokémon; badges remain required.",
+  summary = "Use field HMs in Ruby with the HM and badge, without teaching them.",
   author = "Community mod",
   tags = { "quality-of-life", "gameplay", "ruby", "field-moves" },
   differences = {
-    changed = {
-      "Ruby field HM eligibility no longer requires a party member to know the HM",
-    },
+    changed = { "Cut, Rock Smash, Strength, Surf, Waterfall and Dive no longer require a party member to know them" },
     added = {},
     known = {
-      "The first non-egg party member represents the HM user when nobody knows the move",
-      "In-game validation is pending",
+      "Fly, Flash and cutting grass are not covered yet",
+      "Waterfall and Dive are not yet validated in game",
     },
   },
   credits = {},
-  compat = { engine = ">=1.0.0 <2.0.0", modApi = 2 },
+  compat = { engine = ">=0.4.10 <2.0.0", modApi = 2 },
 }

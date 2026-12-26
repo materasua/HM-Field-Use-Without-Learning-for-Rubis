@@ -1,16 +1,17 @@
 {
   "id": "hm_field_use_ruby",
   "name": "HM Field Use Without Learning",
-  "version": "1.0.0",
+  "version": "1.1.0-alpha.2",
   "api": 2,
   "entry": "main.lua",
   "profile": "content",
   "category": "MECHANIC",
-  "game_version": ">=1.0.0 <2.0.0",
+  "game_version": ">=0.4.10 <2.0.0",
   "games": ["ruby"],
   "priority": 100,
+  "permissions": ["engine_internals"],
   "dependencies": [],
   "optional_dependencies": [],
   "conflicts": [],
-  "description": "Allows Ruby field HMs without teaching them to a party Pokémon; badge requirements remain."
+  "description": "Use Cut, Rock Smash, Strength, Surf, Waterfall and Dive on the Ruby field with the HM and badge, without teaching them."
 }

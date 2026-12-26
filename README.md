@@ -1,23 +1,9 @@
-# HM Field Use Without Learning
+# HM Field Use Without Learning (Ruby) — 1.1.0-alpha.2
 
-Use Pokémon Ruby's Hidden Machines outside battle without teaching those moves to a Pokémon in the party. The corresponding badge is still required.
+Utiliser Coupe (arbres), Éclate-Roc, Force, Surf, Cascade et Plongée sans les apprendre,
+avec la CS dans le sac et le badge. Testé en jeu : Coupe, Éclate-Roc, Surf, Force.
+Pas encore testé en jeu : Cascade, Plongée.
 
-## Installation
+Installation : importer le ZIP depuis le gestionnaire de mods (il remplace la 1.0.x, même identifiant).
 
-1. Download this repository as a ZIP.
-2. Extract the mod folder into Gen1Recomp's `mods/` directory.
-3. Enable **HM Field Use Without Learning** in the mod manager for Pokémon Ruby.
-4. Start or reload the game and try an HM field action.
-
-## Supported HMs
-
-Cut, Fly, Surf, Strength, Flash, Rock Smash, Waterfall and Dive.
-
-## Behavior
-
-- Restricted to Pokémon Ruby.
-- Field use only; battle moves and learnsets are unchanged.
-- The game retains its normal badge, location, target and event checks.
-- If no party Pokémon knows the requested HM, the first non-egg party member represents the action.
-
-This mod has not yet been validated in-game. Please test the HM actions and badge requirements before treating it as a stable release.
+Pas encore pris en charge : Vol, Flash, hautes herbes.
