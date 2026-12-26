@@ -44,10 +44,42 @@ local function handleRubyFieldObject(next, game, target)
 
   local gfx = target.def.graphicsId or target.def.gfx
 
-  -- Strength's native event script must remain in control after activation:
-  -- it owns the boulder-pushing behavior. Intercepting it here would consume
-  -- the interaction before the engine can move the boulder.
+  -- Strength needs an explicit first activation. Once active, let Ruby's
+  -- native event script handle subsequent boulder interactions and movement.
   if gfx == FieldMoves.GFX_IDS.PUSHABLE_BOULDER then
+    local Space = require("src.core.game3.scripting.space")
+    local ctx = {
+      party = session and session.party,
+      store = Space.store,
+      session = session,
+      facingObject = target,
+    }
+    local result = FieldMoves.tryStrengthOW(ctx)
+
+    if result.alreadyActive then
+      return next()
+    end
+
+    local Message = require("src.ui.game3.message")
+    if result.ask then
+      local Choice = require("src.ui.game3.choice")
+      Message.show(result.ask, function()
+        Choice.yesNo(function(yes)
+          if yes then
+            Field.executeFieldMove(result)
+          else
+            Message.close()
+          end
+        end)
+      end)
+      return true
+    end
+
+    if result.text then
+      Message.show(result.text)
+      return true
+    end
+
     return next()
   end
 
