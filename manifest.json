@@ -1,7 +1,7 @@
 {
   "id": "hm_field_use_ruby",
   "name": "HM Field Use Without Learning",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "api": 2,
   "entry": "main.lua",
   "profile": "content",
@@ -12,5 +12,5 @@
   "dependencies": [],
   "optional_dependencies": [],
   "conflicts": [],
-  "description": "Allows Ruby field HMs without teaching them to a party Pokémon; badge requirements remain."
+  "description": "Allows Ruby field HMs without teaching them to a party Pokémon; native badge and field checks remain."
 }
