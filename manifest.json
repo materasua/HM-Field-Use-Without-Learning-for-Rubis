@@ -1,13 +1,15 @@
 {
   "id": "hm_field_use_ruby",
   "name": "HM Field Use Without Learning",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "api": 2,
   "entry": "main.lua",
   "profile": "content",
   "category": "MECHANIC",
   "game_version": ">=0.0.0-0 <2.0.0",
-  "games": ["ruby"],
+  "games": [
+    "ruby"
+  ],
   "priority": 100,
   "dependencies": [],
   "optional_dependencies": [],
