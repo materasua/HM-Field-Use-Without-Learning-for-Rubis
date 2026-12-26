@@ -133,6 +133,18 @@ return function(mod)
     mon = firstUsablePartyMon(party)
     if mon then return mon end
 
+    -- Ruby's RSE water-script path calls partyMoveUser without a field
+    -- context. Recover the active session party for that caller.
+    if party == nil or #party == 0 then
+      local ok, Field = pcall(require, "src.core.game3.field")
+      local session = ok and Field.getSession and Field.getSession() or nil
+      local sessionParty = session and session.party
+      if sessionParty ~= party then
+        mon = firstUsablePartyMon(sessionParty)
+        if mon then return mon end
+      end
+    end
+
     -- Some callers expose the save party separately; only return an entry
     -- that is also a member of the party supplied to the field-move routine.
     local saveParty = ctx and ctx.save and ctx.save.party
